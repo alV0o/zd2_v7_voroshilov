@@ -1,0 +1,13 @@
+<resources>
+    <string name="app_name">zd2_v7_voroshilov</string>
+    <string name="app_name_2">Tracks App</string>
+    <string name="help_login">Введите логин</string>
+    <string name="help_password">Введите пароль</string>
+    <string name="welcome">Войти</string>
+    <string name="input">Ввод</string>
+    <string name="input_help">Введите исполнителя</string>
+    <string name="save">Сохранить</string>
+    <string name="menu">Меню</string>
+    <string name="list">Группы</string>
+    <string name="delete">Удалить</string>
+</resources>
