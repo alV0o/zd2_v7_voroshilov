@@ -6,8 +6,9 @@ import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
+import com.google.android.material.snackbar.Snackbar
 
-class ListTracksActivity : AppCompatActivity() {
+    class ListTracksActivity : AppCompatActivity() {
     val adapter = GroupAdapter()
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -33,7 +34,7 @@ class ListTracksActivity : AppCompatActivity() {
             adapter.data = database.getGroupDao().getAll()
         }
         catch (e:Exception){
-            Toast.makeText(this, "Ошибка удаления!", Toast.LENGTH_SHORT).show()
+            Snackbar.make(view, "Ошибка удаления!", Snackbar.LENGTH_SHORT).show()
         }
     }
 

@@ -7,6 +7,7 @@ import android.view.View
 import android.widget.EditText
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
+import com.google.android.material.snackbar.Snackbar
 
 class LoginActivity : AppCompatActivity() {
     lateinit var login:EditText
@@ -36,7 +37,7 @@ class LoginActivity : AppCompatActivity() {
             startActivity(intent)
         }
         else{
-            Toast.makeText(this, "Заполните все поля!", Toast.LENGTH_SHORT).show()
+            Snackbar.make(view, "Заполните все поля!", Snackbar.LENGTH_SHORT).show()
         }
     }
 }

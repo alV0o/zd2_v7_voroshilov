@@ -9,6 +9,7 @@ import androidx.appcompat.app.AppCompatActivity
 import com.android.volley.Request
 import com.android.volley.toolbox.StringRequest
 import com.android.volley.toolbox.Volley
+import com.google.android.material.snackbar.Snackbar
 import org.json.JSONObject
 
 class InputActivity : AppCompatActivity() {
@@ -37,14 +38,18 @@ class InputActivity : AppCompatActivity() {
                     val tempArray = obj.getJSONArray("results")
 
                     val temp = tempArray.getJSONObject(0)
+                    val tempForGenre = tempArray.getJSONObject(tempArray.length()-1)
+
                     database.getGroupDao().insert(
                         GroupDbEntity(
                             title = temp.getString("title"),
-                            cover_image = temp.getString("cover_image")
+                            cover_image = temp.getString("cover_image"),
+                            genre = tempForGenre.getString("genre").trim('[',']','"'),
+                            style = tempForGenre.getString("style").trim('[',']','"')
                         )
                     )
 
-                    Toast.makeText(this, "Сохранено", Toast.LENGTH_SHORT).show()
+                    Snackbar.make(view, "Сохранено", Snackbar.LENGTH_SHORT).show()
                 },
                 {
                     Log.d("MyLog", "VOLLEY ERROR: $it")
@@ -52,7 +57,7 @@ class InputActivity : AppCompatActivity() {
             )
             queue.add(stringRequest)
         }
-        else Toast.makeText(this, "заполните поля!", Toast.LENGTH_SHORT).show()
+        else Snackbar.make(view, "заполните поля!", Snackbar.LENGTH_SHORT).show()
     }
 
     fun Back(view: View) {

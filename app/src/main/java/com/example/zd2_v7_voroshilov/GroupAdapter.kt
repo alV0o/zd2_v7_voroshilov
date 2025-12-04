@@ -8,6 +8,7 @@ import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.widget.AppCompatButton
 import androidx.recyclerview.widget.RecyclerView
+import com.google.android.material.snackbar.Snackbar
 import com.squareup.picasso.Picasso
 
 class GroupAdapter:RecyclerView.Adapter<GroupAdapter.GroupViewHolder>() {
@@ -31,10 +32,13 @@ class GroupAdapter:RecyclerView.Adapter<GroupAdapter.GroupViewHolder>() {
             .load(data[position].cover_image)
             .into(holder.groupPoster)
         holder.groupName.text = data[position].title
+        holder.groupStyle.text = "Стиль: ${data[position].style}"
+        holder.groupGenre.text = "Жанр: ${data[position].genre}"
+
 
         holder.itemView.setOnClickListener{
             selectedGroup = data[position]
-            Toast.makeText(holder.itemView.context, "Вы выбрали: ${selectedGroup.title}", Toast.LENGTH_SHORT).show()
+            Snackbar.make(holder.itemView, "Вы выбрали: ${selectedGroup.title}", Snackbar.LENGTH_SHORT).show()
         }
     }
 
@@ -43,5 +47,7 @@ class GroupAdapter:RecyclerView.Adapter<GroupAdapter.GroupViewHolder>() {
     class GroupViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView){
         val groupPoster: ImageView = itemView.findViewById(R.id.poster)
         val groupName: TextView = itemView.findViewById(R.id.name_of_group)
+        val groupGenre: TextView = itemView.findViewById(R.id.genre)
+        val groupStyle: TextView = itemView.findViewById(R.id.style)
     }
 }
